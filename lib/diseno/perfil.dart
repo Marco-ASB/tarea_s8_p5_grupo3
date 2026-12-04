@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tarea_s8_p5_grupo3/diseno/aplicacion.dart';
 import 'package:tarea_s8_p5_grupo3/diseno//inicio.dart';
 import 'package:tarea_s8_p5_grupo3/diseno/configuracion.dart';
+import 'package:tarea_s8_p5_grupo3/diseno/login.dart';
 
 class PerfilScreen extends StatelessWidget {
   final String usuario;
@@ -102,13 +103,46 @@ class PerfilScreen extends StatelessWidget {
             ),
 
             // Opción 4: Cerrar sesión
+            // Opción 4: Cerrar sesión
             ListTile(
-              leading: const Icon(Icons.exit_to_app), // Ícono
-              title: const Text('Cerrar sesión'), // Texto
+              // El ícono visual del menú
+              leading: const Icon(Icons.exit_to_app),
+              // El texto visual del menú
+              title: const Text('Cerrar sesión'),
+              // La acción funcional al tocar
               onTap: () {
-                Navigator.pop(context); // 1. Cierra el menú lateral
-                Navigator.pop(context); // 2. Cierra la pantalla Aplicación y vuelve al Login
-
+                // ESTA ES LA PARTE VISUAL (El cuadro de diálogo flotante)
+                showDialog(
+                  context: context,
+                  barrierDismissible: false, // No se cierra tocando afuera
+                  builder: (BuildContext context) {
+                    return AlertDialog(
+                      title: const Text('Cerrar sesion'),
+                      content: const Text('¿Deseas cerrar la sesión?'),
+                      actions: [
+                        // Botón Cancelar (Cierra el cuadro y te deja donde estabas)
+                        TextButton(
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                          },
+                          child: const Text('CANCELAR', style: TextStyle(color: Colors.grey)),
+                        ),
+                        // Botón Salir (ESTA ES LA PARTE FUNCIONAL)
+                        TextButton(
+                          onPressed: () {
+                            Navigator.pushAndRemoveUntil(
+                              context,
+                              // Regresa al Login (usando const si tu login no recibe parámetros)
+                              MaterialPageRoute(builder: (context) => const LoginScreen()),
+                                  (route) => false, // Borra todo el historial
+                            );
+                          },
+                          child: const Text('SALIR', style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold)),
+                        ),
+                      ],
+                    );
+                  },
+                );
               },
             ),
           ],

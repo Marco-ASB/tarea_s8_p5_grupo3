@@ -6,6 +6,8 @@ import 'package:tarea_s8_p5_grupo3/diseno/inicio.dart';
 import 'package:tarea_s8_p5_grupo3/diseno/aplicacion.dart';
 // Importa la pantalla de perfil para la navegación del menú.
 import 'package:tarea_s8_p5_grupo3/diseno/perfil.dart';
+// Importa la pantalla de login para la navegación del menú.
+import 'package:tarea_s8_p5_grupo3/diseno/login.dart';
 
 // Define la clase ConfiguracionScreen como StatefulWidget porque los Switch cambian de estado.
 class ConfiguracionScreen extends StatefulWidget {
@@ -153,17 +155,46 @@ class _ConfiguracionScreenState extends State<ConfiguracionScreen> {
             ),
 
             // Opción 4: Cerrar sesión.
+            // Opción 4: Cerrar sesión
             ListTile(
-              // Ícono de salida.
+              // El ícono visual del menú
               leading: const Icon(Icons.exit_to_app),
-              // Texto "Cerrar sesión".
+              // El texto visual del menú
               title: const Text('Cerrar sesión'),
-              // Acción al tocar.
+              // La acción funcional al tocar
               onTap: () {
-                // Cierra el menú lateral.
-                Navigator.pop(context);
-                // Cierra la pantalla de configuración.
-                Navigator.pop(context);
+                // ESTA ES LA PARTE VISUAL (El cuadro de diálogo flotante)
+                showDialog(
+                  context: context,
+                  barrierDismissible: false, // No se cierra tocando afuera
+                  builder: (BuildContext context) {
+                    return AlertDialog(
+                      title: const Text('Cerrar sesion'),
+                      content: const Text('¿Deseas cerrar la sesión?'),
+                      actions: [
+                        // Botón Cancelar (Cierra el cuadro y te deja donde estabas)
+                        TextButton(
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                          },
+                          child: const Text('CANCELAR', style: TextStyle(color: Colors.grey)),
+                        ),
+                        // Botón Salir (ESTA ES LA PARTE FUNCIONAL)
+                        TextButton(
+                          onPressed: () {
+                            Navigator.pushAndRemoveUntil(
+                              context,
+                              // Regresa al Login (usando const si tu login no recibe parámetros)
+                              MaterialPageRoute(builder: (context) => const LoginScreen()),
+                                  (route) => false, // Borra todo el historial
+                            );
+                          },
+                          child: const Text('SALIR', style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold)),
+                        ),
+                      ],
+                    );
+                  },
+                );
               },
             ),
           ],
@@ -211,8 +242,6 @@ class _ConfiguracionScreenState extends State<ConfiguracionScreen> {
               title: const Text('Modo oscuro', style: TextStyle(fontFamily: 'serif')),
               // Valor actual del switch.
               value: _modoOscuro,
-
-              activeColor: Colors.blue,
 
               // Acción cuando cambia el switch.
               onChanged: (bool value) {

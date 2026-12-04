@@ -6,7 +6,8 @@ import 'package:tarea_s8_p5_grupo3/diseno/aplicacion.dart';
 // Define la clase LoginScreen que es un StatefulWidget porque maneja estado (texto).
 class LoginScreen extends StatefulWidget {
   // Constructor de la clase con la llave (key) requerida.
-  const LoginScreen({super.key});
+  final String? usuario;
+  const LoginScreen({super.key, this.usuario});
 
   // Crea el estado del widget llamando a la clase privada _LoginScreenState.
   @override
